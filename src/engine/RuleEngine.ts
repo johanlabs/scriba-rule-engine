@@ -16,6 +16,7 @@ export type ActionFn = (params: { record: any; payload: ActionPayload }) => Prom
 export type Rule = {
   conditions: Condition | Condition[];
   actions: Array<{ type: string } & ActionPayload>;
+  priority?: number;
 };
 
 export class RuleEngine {
@@ -86,7 +87,8 @@ export class RuleEngine {
   }
 
   async applyRules(record: any, rules: Rule[]): Promise<void> {
-    for (const rule of rules) {
+    const sortedRules = [...rules].sort((a, b) => (b.priority || 0) - (a.priority || 0));
+    for (const rule of sortedRules) {
       await this.applyRule(record, rule);
     }
   }

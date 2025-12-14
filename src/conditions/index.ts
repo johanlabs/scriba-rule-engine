@@ -18,4 +18,11 @@ export const defaultConditions = {
     });
     return Function('"use strict"; return (' + expr + ')')();
   },
+  beforeDate: (record: any, cond: Condition) => new Date(record[cond.field!]) < new Date(cond.value),
+  afterDate: (record: any, cond: Condition) => new Date(record[cond.field!]) > new Date(cond.value),
+  startsWith: (record: any, cond: Condition) => typeof record[cond.field!] === 'string' && record[cond.field!].startsWith(cond.value),
+  endsWith: (record: any, cond: Condition) => typeof record[cond.field!] === 'string' && record[cond.field!].endsWith(cond.value),
+  contains: (record: any, cond: Condition) => typeof record[cond.field!] === 'string' && record[cond.field!].includes(cond.value),
+  allInList: (record: any, cond: Condition) => Array.isArray(record[cond.field!]) && Array.isArray(cond.value) && cond.value.every(v => record[cond.field!].includes(v)),
+  anyInList: (record: any, cond: Condition) => Array.isArray(record[cond.field!]) && Array.isArray(cond.value) && cond.value.some(v => record[cond.field!].includes(v)),
 };
