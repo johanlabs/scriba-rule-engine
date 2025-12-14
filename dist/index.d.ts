@@ -1,2 +1,3 @@
-import { RuleEngine } from './engine/RuleEngine';
-export { RuleEngine };
+export { RuleEngine } from './engine/RuleEngine';
+export { defaultConditions } from './conditions/index';
+export { defaultActions } from './actions/index';

@@ -18,6 +18,7 @@ export declare type Rule = {
     actions: Array<{
         type: string;
     } & ActionPayload>;
+    priority?: number;
 };
 export declare class RuleEngine {
     private conditions;

@@ -10,4 +10,11 @@ export declare const defaultConditions: {
     notInList: (record: any, cond: Condition) => boolean;
     matchesRegex: (record: any, cond: Condition) => boolean;
     expression: (record: any, cond: Condition) => any;
+    beforeDate: (record: any, cond: Condition) => boolean;
+    afterDate: (record: any, cond: Condition) => boolean;
+    startsWith: (record: any, cond: Condition) => any;
+    endsWith: (record: any, cond: Condition) => any;
+    contains: (record: any, cond: Condition) => any;
+    allInList: (record: any, cond: Condition) => boolean;
+    anyInList: (record: any, cond: Condition) => boolean;
 };

@@ -55,7 +55,8 @@ class RuleEngine {
         await this.executeActions(record, rule.actions);
     }
     async applyRules(record, rules) {
-        for (const rule of rules) {
+        const sortedRules = [...rules].sort((a, b) => (b.priority || 0) - (a.priority || 0));
+        for (const rule of sortedRules) {
             await this.applyRule(record, rule);
         }
     }
